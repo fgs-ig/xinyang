@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a2614">
+<title>信仰體驗｜佛光山</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6efe3;--paper:#fffcf6;--ink:#3a2a1d;--sub:#75624f;--line:#eadfcd;--brown:#4a2614;--brand:#a5521d;--gold:#c9963f;--cream:#f3e4cf;
+    --serif:"Noto Serif TC","Songti TC","STSong","PMingLiU",serif;--sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+  .hero{position:relative;color:#fff;text-align:center;padding:40px 24px 44px;
+    background:linear-gradient(180deg,rgba(40,20,8,.45),rgba(50,24,8,.8)),url(img/hero.jpg) center 22%/cover}
+  .hero img{width:56px;height:auto}
+  .hero h1{font-family:var(--serif);font-size:40px;letter-spacing:.2em;margin:6px 0 0 .2em;line-height:1.3}
+  .hero p{margin:8px 0 0;font-size:17px;color:#f6ead8}
+  main{max-width:600px;margin:0 auto;padding:0 16px 16px}
+  .pick{background:var(--paper);border-radius:20px;margin-top:-22px;position:relative;padding:16px;box-shadow:0 8px 24px -12px rgba(74,38,20,.35)}
+  .pick h2{font-size:17px;margin:0 0 10px;color:var(--brown)}
+  .pick div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pick a{display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:10px 12px;border-radius:14px;background:var(--cream);color:var(--brown);text-decoration:none;font-size:17px;font-weight:700;line-height:1.35}
+  .pick a small{font-size:13px;font-weight:400;color:var(--sub)}
+  section{scroll-margin-top:8px}
+  .sec{margin:34px 4px 14px}
+  .sec h2{font-family:var(--serif);font-size:26px;color:var(--brown);margin:0;letter-spacing:.06em;line-height:1.3}
+  .sec p{margin:2px 0 0;font-size:15px;color:var(--sub)}
+  .card{background:var(--paper);border-radius:20px;overflow:hidden;margin-bottom:18px;box-shadow:0 1px 2px rgba(74,38,20,.06),0 8px 24px -12px rgba(74,38,20,.25);scroll-margin-top:12px}
+  .card>img{width:100%;height:auto;aspect-ratio:1068/693;object-fit:cover;display:block;background:var(--cream)}
+  .info{padding:16px 18px 18px}
+  .info h3{font-family:var(--serif);font-size:23px;line-height:1.35;margin:0;color:var(--brown)}
+  .info .d{margin:6px 0 10px;font-size:16px}
+  dl{margin:0;font-size:15px}
+  dl div{display:flex;gap:12px;padding:7px 0;border-top:1px dashed var(--line)}
+  dt{flex:none;width:4em;color:var(--sub)}
+  dd{margin:0;flex:1}
+  .btns{display:flex;gap:10px;margin-top:14px}
+  .btns a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-size:16px;font-weight:600;padding:8px 6px;border-radius:14px}
+  .go{background:#a04e1c;color:#fff}
+  .more{color:var(--brand);border:1.5px solid #dcc3a3}
+  .btns a:active,.pick a:active{opacity:.8}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  footer{text-align:center;color:var(--sub);font-size:14px;padding:14px 24px 44px}
+  footer img{width:42px;opacity:.85}
+  footer p{margin:4px 0}
+  footer a{color:var(--brand);font-weight:600}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="img/logo_light.png" alt="佛光山">
+  <h1>信仰體驗</h1>
+  <p>來佛光山，給自己一段安靜的時間</p>
+</header>
+<main id="m"></main>
+<footer>
+  <img src="img/logo_brown.png" alt="">
+  <p>佛光山　高雄市大樹區興田路 153 號</p>
+  <p>不確定適合哪一項，歡迎來電詢問</p>
+  <p><a href="tel:+88676561921">07-656-1921</a> 轉 9（總機）</p>
+</footer>
+<script>
+const tel=(ext,show)=>`<a href="tel:+88676561921,${ext}" style="color:var(--brand)">07-656-1921</a> 轉 ${show||ext}`;
+const TL='https://tsunglin.fgs.org.tw/', CU='https://www.fgs.org.tw/cultivation/';
+const DATA=[
+ {id:'stay',pick:'想住幾天',ps:'住一晚、三天、七天',t:'短期體驗',s:'住進寺院，從一晚到七天',items:[
+  {id:'onenight',img:'stay',n:'來去寺院住一晚',d:'兩天一夜，透過節氣香藝和手作，在山中放慢腳步、安住身心。',
+   r:[['時間','依季節開課，週六到週日'],['地點','佛光山光華居'],['費用','3,000 元，含一宿三餐和課程材料'],['名額','每梯 20 名'],['主辦','香海旅行社'],['洽詢',tel('7955')]],
+   go:['看日期・報名','https://www.fgsvolunteer.com/%E5%B0%88%E6%A1%88%E6%B4%BB%E5%8B%95'],one:1},
+  {id:'youth',img:'qingnian',n:'青年寺院生活體驗營',d:'三天的寺院生活，有蔬食手作、晨鐘暮鼓、禪修和多元課程。',
+   r:[['對象','18–35 歲未婚青年'],['費用','教育和食宿由主辦單位提供'],['地點','叢林學院女眾學部'],['洽詢',tel('2050')]],
+   go:['看梯次・報名','https://docs.google.com/forms/d/e/1FAIpQLSc9jn7NyErPV1PD3qKKlqgI0KTzhoLKsYWWlWPiikJ9wyQfyA/viewform'],more:TL+'Youth'},
+  {id:'short',img:'duanqi',n:'短期出家修道會',d:'七日實踐傳統佛教儀制，方便在家佛弟子體驗僧團生活，修身進德。',
+   r:[['時間','每年寒暑假舉辦'],['對象','依期別分為 18–35 歲未婚青年、18–65 歲信眾'],['報名','線上報名，審核通過後面試'],['洽詢',tel('2050','2050～2053、2011～2012')]],
+   go:['看期別・報名','https://docs.google.com/forms/d/e/1FAIpQLSfKlqyL54wfvlnLEsFOjROdMbl5yc7Gp_pIbVCbZM19m-WilQ/viewform'],more:TL+'STMR'}]},
+ {id:'practice',pick:'想靜下心',ps:'禪修、念佛、抄經',t:'修持中心',s:'禪修、念佛、抄經，選一個適合自己的方法',items:[
+  {id:'chan',img:'chanjing',n:'禪淨法堂｜禪修',d:'提供三日禪、五日禪、禪七，讓心專一、安定下來。',
+   r:[['對象','18–70 歲，身心健全，能全程參加'],['食宿','由寺方提供'],['報名','一律線上報名，額滿為止'],['洽詢',tel('1175','1175～1177')]],
+   go:['看日期・報名',CU+'fgu-chan/index.htm'],one:1},
+  {id:'nianfo',img:'jingye',n:'淨業林｜念佛',d:'有精進佛七、五日念佛、二日念佛，平日也可以來共修。',
+   r:[['地點','玉佛樓 6、7 樓'],['每日共修','09:00、14:00、19:30，各一小時（週一暫停）'],['對象','精進佛七 70 歲以下，需全程參加'],['洽詢',tel('1341','1341～1343')]],
+   go:['看日期・報名',CU+'amitabha/activity.htm'],fb:'https://www.facebook.com/Amitabha123/'},
+  {id:'sutra',img:'chaojing',n:'抄經堂｜抄經',d:'有二日、四日和七日抄經，在一筆一畫中安定身心。',
+   r:[['地點','大雄寶殿右側，西淨 2 樓'],['對象','16–70 歲，能全程參加'],['名額','每期 80 名，額滿為止'],['平日抄經','週二至週日 09:00–17:00，免費'],['洽詢',tel('1425')]],
+   go:['看日期・報名',CU+'calligraphy/active.htm'],fb:'https://www.facebook.com/%E4%BD%9B%E5%85%89%E5%B1%B1%E6%8A%84%E7%B6%93%E5%A0%82-131504402062/'}]},
+ {id:'volunteer',pick:'想當義工',ps:'知賓、環保、行堂…',t:'當義工',s:'用自己的專長和時間，與大眾結緣',items:[
+  {id:'yigong',img:'yigong',n:'佛光山義工會',d:'知賓、環保、電腦、行堂、典座等，各種專長都歡迎，不限信仰和國籍。',
+   r:[['對象','青年義工 16–30 歲、菩薩義工 31–65 歲'],['報名','線上填表後，由輔導法師面談'],['洽詢',tel('5361','5361、5365')]],
+   go:['我想加入','https://forms.gle/oJiY1teZXFKd9zDH8'],more:'https://www.fgsvolunteer.com/'}]},
+ {id:'college',pick:'想讀佛學院',ps:'叢林學院、勝鬘書院',t:'佛學院',s:'有系統地學佛，過叢林生活',items:[
+  {id:'women',img:'nvzhong',n:'叢林學院 女眾學部',d:'佛光山培養女眾僧才的佛學院。',r:[['學制','專修 3 年、短期 4 個月'],['開學','每年 2 月或 8 月'],['對象','18–35 歲未婚青年，高中職畢業以上'],['費用','學雜、食宿全免，並提供獎學金'],['洽詢',tel('2050','2050～2053')]],
+   go:['招生資訊',TL+'Enroll'],fb:'https://www.facebook.com/tsunglin.fgs/'},
+  {id:'men',img:'nanzhong',n:'叢林學院 男眾學部',d:'佛光山培養男眾僧才的佛學院，在東山大智殿一帶。',r:[['學制','專修 3 年、短期 4 個月'],['開學','每年 2 月或 8 月'],['對象','18–35 歲未婚青年，高中職畢業以上'],['費用','學雜、食宿全免，並提供獎學金'],['洽詢',tel('3001','3001～3002')]],
+   go:['招生資訊',TL+'Enroll'],fb:'https://www.facebook.com/FGSMBC/'},
+  {id:'srimala',img:'shengman',n:'勝鬘書院',d:'為女性開設的短期佛門進修課程，一邊海外參學，一邊體驗僧團生活。',r:[['期間','一期約 4 個月'],['對象','20–45 歲單身女性'],['洽詢',tel('6332')]],
+   go:['招生資訊','https://www.fgs.org.tw/events/fgsevents20150621/index.html'],fb:'https://www.facebook.com/fgssrimala/'}]}
+];
+const a=(c,t,u)=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+document.getElementById('m').innerHTML=
+ `<nav class="pick" aria-label="快速選擇"><h2>你想體驗什麼？</h2><div>${DATA.map(g=>`<a href="#${g.id}">${g.pick}<small>${g.ps}</small></a>`).join('')}</div></nav>`+
+ DATA.map(g=>`<section id="${g.id}"><div class="sec"><h2>${g.t}</h2><p>${g.s}</p></div>${g.items.map(x=>
+  `<article class="card" id="${x.id}"><img src="img/${x.img}.jpg" alt="${x.n}" width="1000" height="649"><div class="info"><h3>${x.n}</h3><p class="d">${x.d}</p><dl>${
+   x.r.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="btns">${a('go',...x.go)}${x.one?'':x.fb?a('more','粉絲專頁',x.fb):a('more','了解更多',x.more)}</div></div></article>`).join('')}</section>`).join('');
+if(location.hash){const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e)e.scrollIntoView()}
+</script>
+</body>
+</html>
