@@ -66,6 +66,9 @@
 </footer>
 <script>
 const tel=(ext,show)=>`<a href="tel:+88676561921,${ext}" style="color:var(--brand)">07-656-1921</a> 轉 ${show||ext}`;
+// 短期出家期別：[期數, 顯示日期, 對象, 開始日]；開始日過了就自動不顯示
+const DQ=[['112 期','2027/1/24～1/30','18–35 歲未婚青年','2027-01-24'],['113 期','2027/7/12～7/18','18–35 歲未婚青年','2027-07-12'],['114 期','2027/7/25～7/31','18–65 歲信眾','2027-07-25']]
+  .filter(d=>new Date()<new Date(d[3]+'T00:00:00+08:00')).map(d=>`<b>${d[0]}</b>　${d[1]}<br>${d[2]}`).join('<br>')||'每年寒暑假舉辦';
 const TL='https://tsunglin.fgs.org.tw/', CU='https://www.fgs.org.tw/cultivation/';
 const DATA=[
  {id:'stay',pick:'想住幾天',ps:'住一晚、三天、七天',t:'短期體驗',s:'住進寺院，從一晚到七天',items:[
@@ -76,7 +79,7 @@ const DATA=[
    r:[['對象','18–35 歲未婚青年'],['費用','教育和食宿由主辦單位提供'],['地點','叢林學院女眾學部'],['洽詢',tel('2050')]],
    go:['看梯次・報名','https://docs.google.com/forms/d/e/1FAIpQLSc9jn7NyErPV1PD3qKKlqgI0KTzhoLKsYWWlWPiikJ9wyQfyA/viewform'],more:TL+'Youth'},
   {id:'short',img:'duanqi',n:'短期出家修道會',d:'七日實踐傳統佛教儀制，方便在家佛弟子體驗僧團生活，修身進德。',
-   r:[['時間','每年寒暑假舉辦'],['對象','依期別分為 18–35 歲未婚青年、18–65 歲信眾'],['報名','線上報名，審核通過後面試'],['洽詢',tel('2050','2050～2053、2011～2012')]],
+   r:[['期別',DQ],['報名','線上報名，審核通過後面試'],['洽詢',tel('2053')]],
    go:['看期別・報名','https://docs.google.com/forms/d/e/1FAIpQLSfKlqyL54wfvlnLEsFOjROdMbl5yc7Gp_pIbVCbZM19m-WilQ/viewform'],more:TL+'STMR'}]},
  {id:'practice',pick:'想靜下心',ps:'禪修、念佛、抄經',t:'修持中心',s:'禪修、念佛、抄經，選一個適合自己的方法',items:[
   {id:'chan',img:'chanjing',n:'禪淨法堂｜禪修',d:'提供三日禪、五日禪、禪七，讓心專一、安定下來。',
